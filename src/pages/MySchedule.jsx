@@ -1,9 +1,13 @@
 // src/pages/MySchedule.jsx
-import React from "react";
+import React, { useState } from "react";
 import { Calendar, Clock, MapPin } from "lucide-react";
+import CalendarComp from "react-calendar";
+import "react-calendar/dist/Calendar.css";
 import "../styles/MySchedule.scss";
 
 function MySchedule() {
+  const [date, setDate] = useState(new Date());
+
   // Mock data for weekly schedule
   const schedule = [
     {
@@ -12,7 +16,7 @@ function MySchedule() {
       title: "Mathematics Tutorial",
       time: "9:00 AM - 12:00 PM",
       location: "Room 201",
-      status: "Scheduled"
+      status: "Scheduled",
     },
     {
       id: 2,
@@ -20,7 +24,7 @@ function MySchedule() {
       title: "Lab Assistant",
       time: "2:00 PM - 5:00 PM",
       location: "Lab 3",
-      status: "Scheduled"
+      status: "Scheduled",
     },
     {
       id: 3,
@@ -28,7 +32,7 @@ function MySchedule() {
       title: "Library Duty",
       time: "10:00 AM - 1:00 PM",
       location: "Main Library",
-      status: "Scheduled"
+      status: "Scheduled",
     },
     {
       id: 4,
@@ -36,7 +40,7 @@ function MySchedule() {
       title: "Office Hours",
       time: "3:00 PM - 6:00 PM",
       location: "Faculty Office",
-      status: "Scheduled"
+      status: "Scheduled",
     },
     {
       id: 5,
@@ -44,20 +48,33 @@ function MySchedule() {
       title: "Study Group",
       time: "9:00 AM - 11:00 AM",
       location: "Room 105",
-      status: "Scheduled"
-    }
+      status: "Scheduled",
+    },
   ];
 
-  // Calculate summary stats
-  const totalHours = 18; // Mock value
+  const totalHours = 18;
   const classesThisWeek = schedule.length;
-  const nextClass = schedule[0]; // First item is next class (assuming sorted)
+  const nextClass = schedule[0];
 
   return (
     <div className="my-schedule-page">
-      <h1>Weekly Schedule</h1>
+      <h1>My Schedule</h1>
       <p>View your upcoming shifts and class schedule</p>
 
+      {/* Calendar at the top */}
+      <div className="calendar-top">
+        <div className="calendar-header">
+          <Calendar size={22} color="#3b82f6" />
+          <h3>Select Date</h3>
+        </div>
+        <CalendarComp onChange={setDate} value={date} />
+        <p className="selected-date">
+          Selected Date:{" "}
+          <strong>{date.toDateString()}</strong>
+        </p>
+      </div>
+
+      {/* Schedule List */}
       <div className="schedule-container">
         {schedule.map((item) => (
           <div key={item.id} className="schedule-item">
@@ -65,17 +82,15 @@ function MySchedule() {
             <div className="schedule-details">
               <h3>{item.title}</h3>
               <div className="info-row">
-                <span className="icon"><Clock size={16} color="#6b7280" /></span>
+                <Clock size={16} color="#6b7280" />
                 <span>{item.time}</span>
               </div>
               <div className="info-row">
-                <span className="icon"><MapPin size={16} color="#6b7280" /></span>
+                <MapPin size={16} color="#6b7280" />
                 <span>{item.location}</span>
               </div>
             </div>
-            <div className="status-badge">
-              {item.status}
-            </div>
+            <div className="status-badge">{item.status}</div>
           </div>
         ))}
       </div>
@@ -92,7 +107,11 @@ function MySchedule() {
         </div>
         <div className="summary-card">
           <h4>Next Class</h4>
-          <p className="value">{nextClass ? `${nextClass.day}, ${nextClass.time.split(' - ')[0]}` : 'No classes scheduled'}</p>
+          <p className="value">
+            {nextClass
+              ? `${nextClass.day}, ${nextClass.time.split(" - ")[0]}`
+              : "No classes scheduled"}
+          </p>
         </div>
       </div>
     </div>

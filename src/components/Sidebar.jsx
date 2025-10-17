@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import "../styles/Sidebar.scss";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom"; // ✅ import useNavigate
 import LayoutDashboard from "./icons/LayoutDashboard";
-import { FileText, ArrowLeftRight, Calendar, Upload,ToggleRight,ToggleLeft,History } from "lucide-react";
+import { FileText, ArrowLeftRight, Calendar, Upload, ToggleRight, ToggleLeft, History } from "lucide-react";
 
 function Sidebar() {
   const location = useLocation();
+  const navigate = useNavigate(); // ✅ initialize navigate
   const [isOpen, setIsOpen] = useState(true);
 
   const menuItems = [
@@ -17,12 +18,17 @@ function Sidebar() {
     { name: "Upload Timetable", path: "/upload-timetable", icon: <Upload size={24} /> },
   ];
 
+  const handleLogout = () => {
+    // ✅ Optional: clear auth tokens or session storage here
+    navigate("/"); // redirect to landing page
+  };
+
   return (
     <aside className={`sidebar ${isOpen ? "open" : "closed"}`}>
       <div className="header">
         {isOpen && <h2>Student Portal</h2>}
         <button className="toggle-btn" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <ToggleLeft />: <ToggleRight />}
+          {isOpen ? <ToggleLeft /> : <ToggleRight />}
         </button>
       </div>
 
@@ -49,7 +55,7 @@ function Sidebar() {
 
       {isOpen && (
         <div className="sidebar-footer">
-          <button className="logout-btn">
+          <button className="logout-btn" onClick={handleLogout}> {/* ✅ added onClick */}
             <span className="icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-log-out-icon">
                 <path d="m16 17 5-5-5-5"/>

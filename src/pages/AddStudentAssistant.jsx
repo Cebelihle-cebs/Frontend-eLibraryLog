@@ -1,4 +1,3 @@
-// src/pages/AddStudentAssistant.jsx
 import React, { useState } from "react";
 import { UserPlus, Mail, Phone, Calendar, MapPin } from "lucide-react";
 import "../styles/AddStudentAssistant.scss";
@@ -89,13 +88,11 @@ function AddStudentAssistant() {
 
   return (
     <div className="add-student-assistant-page">
-      <h1>Add Student Assistant</h1>
-      <p>Register a new student assistant to the system</p>
-
       <div className="form-container">
-        <h2>
-          <UserPlus size={22} /> Student Information
-        </h2>
+        <h1>
+          <UserPlus size={22} /> Add Student Assistant
+        </h1>
+        <p>Register a new student assistant to the system</p>
 
         <form onSubmit={handleSubmit}>
           <div className="form-grid">

@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import "../styles/ReportDisruption.scss";
 import { AlertTriangle, MapPin, Send } from "lucide-react";
+import { ReportContext } from "../context/ReportContext";
 
 function ReportDisruption() {
   const [form, setForm] = useState({
@@ -10,13 +11,13 @@ function ReportDisruption() {
     description: "",
   });
 
-  const [submittedReport, setSubmittedReport] = useState(null); // store the last submitted report
+  const { addReport } = useContext(ReportContext); // ✅ access addReport
 
   const disturbanceTypes = [
-    "Noise Disturbance",
+    "Protest",
     "Technical Issue",
     "Maintenance Problem",
-    "Misconduct",
+    "Library renovation",
     "Other",
   ];
 
@@ -33,8 +34,7 @@ function ReportDisruption() {
       return;
     }
 
-    // Store the submitted report
-    setSubmittedReport(form);
+    addReport(form); // ✅ Add report to context
 
     alert("✅ Disruption report submitted successfully!");
     setForm({ date: "", location: "", type: "", description: "" });
@@ -107,16 +107,6 @@ function ReportDisruption() {
             <Send size={18} /> Submit Report
           </button>
         </form>
-
-        {submittedReport && (
-          <div className="submitted-report">
-            <h3>📄 Submitted Report</h3>
-            <p><strong>Date:</strong> {submittedReport.date}</p>
-            <p><strong>Location:</strong> {submittedReport.location}</p>
-            <p><strong>Type:</strong> {submittedReport.type}</p>
-            <p><strong>Description:</strong> {submittedReport.description}</p>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -39,7 +39,7 @@
     .app-title {
       font-size: 36px;
       font-weight: 700;
-      color: rgb(49, 47, 47);
+      color: #990986;
       margin: 10px 0;
     }
 
@@ -140,7 +140,7 @@
 
     .sign-in-btn {
       width: 100%;
-      background: #3b82f6;
+       background: #990986;
       color: white;
       border: none;
       padding: 12px;
@@ -151,7 +151,7 @@
       transition: background 0.2s ease;
 
       &:hover {
-        background: #2563eb;
+       background: #cf40bc;
       }
     }
   }

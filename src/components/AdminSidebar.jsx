@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   Calendar,
   Home,
@@ -7,14 +7,22 @@ import {
   ArrowLeftRight,
   UserPlus,
   LogOut,
-  AlertTriangle, // ✅ New icon for Report Disruption
+  AlertTriangle,
+  CalendarCheck2,
+  Users,      // ✅ added for manage student assistant
+  Bell        // ✅ added for notifications
 } from "lucide-react";
 import "../styles/AdminSidebar.scss";
 
 function AdminSidebar({ isOpen }) {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    navigate("/");
+  };
+
   return (
     <aside className={`admin-sidebar ${isOpen ? "expanded" : "collapsed"}`}>
-      {/* Logo Section */}
       <div className="logo-section">
         <div className="logo-icon">
           <Calendar size={32} color="#fff" />
@@ -27,7 +35,6 @@ function AdminSidebar({ isOpen }) {
         )}
       </div>
 
-      {/* Navigation */}
       <nav className="sidebar-menu">
         <ul>
           <li>
@@ -45,6 +52,13 @@ function AdminSidebar({ isOpen }) {
           </li>
 
           <li>
+            <NavLink to="/admin/view-leaves" className="nav-link">
+              <CalendarCheck2 size={18} />
+              {isOpen && <span>View Leaves</span>}
+            </NavLink>
+          </li>
+
+          <li>
             <NavLink to="/admin/view-shift-exchanges" className="nav-link">
               <ArrowLeftRight size={18} />
               {isOpen && <span>Shift Exchange</span>}
@@ -58,19 +72,40 @@ function AdminSidebar({ isOpen }) {
             </NavLink>
           </li>
 
-          {/* ✅ New Report Disruption Section */}
+          {/* Report Disruption */}
           <li>
             <NavLink to="/admin/disruption" className="nav-link">
               <AlertTriangle size={18} />
               {isOpen && <span>Report Disruption</span>}
             </NavLink>
           </li>
+
+          {/* Manage Student Assistant */}
+          <li>
+            <NavLink to="/admin/managestudentassistant" className="nav-link">
+              <Users size={18} />
+              {isOpen && <span>Manage Student Assistant</span>}
+            </NavLink>
+          </li>
+
+          {/* Notifications */}
+          <li>
+            <NavLink to="/admin/notificationpage" className="nav-link">
+              <Bell size={18} />
+              {isOpen && <span>Notifications</span>}
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/admin/hoursworked" className="nav-link">
+              <Bell size={18} />
+              {isOpen && <span>Hours Worked</span>}
+            </NavLink>
+          </li>
         </ul>
       </nav>
 
-      {/* Logout */}
       <div className="logout-section">
-        <button className="logout-btn">
+        <button className="logout-btn" onClick={handleLogout}>
           <LogOut size={18} />
           {isOpen && <span>Logout</span>}
         </button>

@@ -1,21 +1,25 @@
+/* Admin Sidebar */
 .admin-sidebar {
   width: 260px;
-  background: #0F172A; // Deep navy — matches screenshot
-  color: #CBD5E1; // Light gray text
+  background: #0F172A;
+  color: #CBD5E1;
   min-height: 100vh;
   transition: width 0.3s ease;
   border-right: 1px solid #1E293B;
   display: flex;
   flex-direction: column;
   padding: 24px 0;
+  position: relative; // for toggle button positioning
 
   &.collapsed {
     width: 80px;
+
     .logo-text,
     span,
     .logout-btn span {
       display: none;
     }
+
     .logo-icon {
       margin: 0 auto;
     }
@@ -25,9 +29,10 @@
   .logo-section {
     text-align: center;
     padding: 20px 0;
+    position: relative;
 
     .logo-icon {
-      background: #3B82F6; // Bright blue
+      background: #3B82F6;
       border-radius: 50%;
       width: 70px;
       height: 70px;
@@ -44,11 +49,41 @@
         color: #FFFFFF;
         margin: 10px 0 0;
       }
+
       p {
         font-size: 13px;
         opacity: 0.8;
         color: #94A3B8;
         margin: 0;
+      }
+    }
+
+    /* Toggle Button */
+    .toggle-btn {
+      position: absolute;
+      top: 50%;
+      right: -16px; // outside sidebar
+      transform: translateY(-50%);
+      background: #0F172A;
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, right 0.3s ease;
+
+      svg {
+        color: #fff;
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        background: #2563EB;
       }
     }
   }
@@ -64,7 +99,7 @@
       li {
         display: flex;
         align-items: center;
-        gap: 12px; // ✅ Space between icon and text
+        gap: 12px;
         padding: 10px 20px;
         border-radius: 8px;
         transition: background 0.2s;
@@ -83,7 +118,6 @@
           color: #CBD5E1;
         }
 
-        /* Active Item Highlight */
         &.active {
           background: #3B82F6;
           svg {
@@ -94,18 +128,13 @@
           }
         }
 
-        /* Remove underline from links */
         a {
           text-decoration: none;
           color: inherit;
           display: flex;
           align-items: center;
-          gap: 12px; // ✅ Space between icon and text
+          gap: 12px;
           width: 100%;
-
-          &:hover {
-            text-decoration: none;
-          }
         }
       }
     }
@@ -123,7 +152,7 @@
       gap: 10px;
       background: none;
       border: none;
-      color: #ffffff; // Changed to white text
+      color: #ffffff;
       font-size: 15px;
       font-weight: 500;
       cursor: pointer;
@@ -132,14 +161,12 @@
       transition: background 0.2s ease;
 
       svg {
-        color: #ffffff; // Changed to white icon
+        color: #ffffff;
       }
 
       &:hover {
-        background: rgba(255, 255, 255, 0.1); // Light white on hover
+        background: rgba(255, 255, 255, 0.1);
       }
-
-      text-decoration: none;
     }
   }
 }

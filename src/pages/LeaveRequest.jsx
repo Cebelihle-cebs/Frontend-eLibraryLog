@@ -3,6 +3,7 @@ import { Calendar, Send, FileText } from "lucide-react";
 import "../styles/LeaveRequest.scss";
 
 function LeaveRequest() {
+  const [leaveType, setLeaveType] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [reason, setReason] = useState("");
@@ -14,13 +15,13 @@ function LeaveRequest() {
   // Mock data for request history
   const requestHistory = [
     { id: 1, date: "2025-10-15", reason: "Medical appointment", status: "Pending" },
-    { id: 2, date: "2025-09-28", reason: "Family emergency", status: "Approved" }
+    { id: 2, date: "2025-09-28", reason: "Family emergency", status: "Approved" },
   ];
 
   const handleSendRequest = (e) => {
     e.preventDefault();
 
-    if (!startDate || !endDate || !reason) {
+    if (!leaveType || !startDate || !endDate || !reason) {
       return setStatus("Please fill in all required fields.");
     }
 
@@ -30,6 +31,7 @@ function LeaveRequest() {
 
     setTimeout(() => {
       setStatus("✅ Leave request submitted successfully!");
+      setLeaveType("");
       setStartDate("");
       setEndDate("");
       setReason("");
@@ -50,15 +52,32 @@ function LeaveRequest() {
       <div className="request-container">
         {/* Left Card: Submit New Request */}
         <div className="new-request-card">
-          <h2><Calendar size={22} /> Submit New Request</h2>
+          <h2>
+            <Calendar size={22} /> Submit New Request
+          </h2>
           <form onSubmit={handleSendRequest}>
+            {/* Leave Type */}
+            <div className="form-group">
+              <label>Leave Type</label>
+              <select
+                value={leaveType}
+                onChange={(e) => setLeaveType(e.target.value)}
+                required
+              >
+                <option value="">-- Select Leave Type --</option>
+                <option value="Sick Leave">Sick Leave</option>
+                <option value="Personal Time Off">Personal Time Off</option>
+              </select>
+            </div>
+
+            {/* Dates */}
             <div className="form-group">
               <label>Start Date</label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                min={today}   // 👈 Prevents past dates
+                min={today}
                 required
               />
             </div>
@@ -68,10 +87,12 @@ function LeaveRequest() {
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                min={startDate || today}  // 👈 Prevents selecting before startDate
+                min={startDate || today}
                 required
               />
             </div>
+
+            {/* Reason */}
             <div className="form-group">
               <label>Reason</label>
               <textarea
@@ -82,6 +103,7 @@ function LeaveRequest() {
                 required
               />
             </div>
+
             <button type="submit" className="submit-request-btn">
               <Send size={20} /> Submit Request
             </button>
@@ -90,13 +112,18 @@ function LeaveRequest() {
 
         {/* Right Card: Request History */}
         <div className="history-card">
-          <h2><FileText size={22} /> Request History</h2>
+          <h2>
+            <FileText size={22} /> Request History
+          </h2>
           {requestHistory.length === 0 ? (
             <p className="no-requests">No leave requests yet.</p>
           ) : (
             <div className="requests-list">
               {requestHistory.map((req) => (
-                <div key={req.id} className={`request-item ${req.status.toLowerCase()}`}>
+                <div
+                  key={req.id}
+                  className={`request-item ${req.status.toLowerCase()}`}
+                >
                   <div className="request-header">
                     <div className="date-info">
                       <Calendar size={18} color="#6b7280" />
@@ -126,7 +153,11 @@ function LeaveRequest() {
 
       {/* Status Message */}
       {status && (
-        <p className={`status ${status.startsWith('✅') ? 'success' : 'error'}`}>
+        <p
+          className={`status ${
+            status.startsWith("✅") ? "success" : "error"
+          }`}
+        >
           {status}
         </p>
       )}
