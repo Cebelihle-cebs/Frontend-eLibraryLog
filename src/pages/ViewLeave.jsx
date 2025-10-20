@@ -1,11 +1,11 @@
 // src/pages/ViewLeave.jsx
-import React from "react";
+import React, { useState } from "react";
 import { Calendar, FileText } from "lucide-react";
 import "../styles/ViewLeave.scss";
 
 function ViewLeave() {
   // Mock data — replace with API call later
-  const leaveRequests = [
+  const [leaveRequests, setLeaveRequests] = useState([
     {
       id: 1,
       student: "John Doe",
@@ -38,16 +38,24 @@ function ViewLeave() {
       reason: "Academic conference",
       status: "pending",
     },
-  ];
+  ]);
 
+  // Handle Approve
   const handleApprove = (id) => {
-    console.log("Approve leave request:", id);
-    // TODO: Add API call
+    setLeaveRequests((prev) =>
+      prev.map((req) =>
+        req.id === id ? { ...req, status: "approved" } : req
+      )
+    );
   };
 
+  // Handle Reject
   const handleReject = (id) => {
-    console.log("Reject leave request:", id);
-    // TODO: Add API call
+    setLeaveRequests((prev) =>
+      prev.map((req) =>
+        req.id === id ? { ...req, status: "rejected" } : req
+      )
+    );
   };
 
   return (
@@ -95,15 +103,17 @@ function ViewLeave() {
                   </span>
                 </td>
                 <td>
-                  <button 
-                    className="approve-btn" 
+                  <button
+                    className="approve-btn"
                     onClick={() => handleApprove(request.id)}
+                    disabled={request.status === "approved"}
                   >
                     Approve
                   </button>
-                  <button 
-                    className="reject-btn" 
+                  <button
+                    className="reject-btn"
                     onClick={() => handleReject(request.id)}
+                    disabled={request.status === "rejected"}
                   >
                     Reject
                   </button>

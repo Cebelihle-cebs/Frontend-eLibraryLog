@@ -86,8 +86,54 @@
     }
   }
 
+  /* 🩺 Upload Sick Note Section */
+  .upload-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #374151;
+
+      svg {
+        color: #2563eb; // Matches the accent blue
+      }
+    }
+
+    input[type="file"] {
+      padding: 12px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f9fafb;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #3b82f6;
+        background: #f3f4f6;
+      }
+
+      &:focus {
+        outline: 2px solid #3b82f6;
+        border-color: #3b82f6;
+      }
+    }
+
+    .file-name {
+      font-size: 14px;
+      color: #6b7280;
+      font-style: italic;
+    }
+  }
+
   .submit-request-btn {
-    background: #990986;
+    background: #3B82F6;
     color: white;
     font-weight: 600;
     padding: 14px;
@@ -101,7 +147,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-      background: #d126ba;
+      background: #2867c5;
       transform: translateY(-2px);
       box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
     }

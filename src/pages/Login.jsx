@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Mail, Lock, Eye, EyeOff } from "lucide-react"; // Import Eye and EyeOff
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Login.scss";
 import logo from "../assets/tut.png";
@@ -7,10 +7,11 @@ import logo from "../assets/tut.png";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false); // State for toggling visibility
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
+  // Mock users
   const users = [
     { email: "admin@tut.ac.za", password: "admin123", role: "admin" },
     { email: "student@tut.ac.za", password: "student123", role: "student" },
@@ -19,15 +20,40 @@ function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    // Find user
     const matchedUser = users.find(
       (user) => user.email === email && user.password === password
     );
 
     if (matchedUser) {
       setError("");
+
+      // Admin login
       if (matchedUser.role === "admin") {
         navigate("/admin");
-      } else if (matchedUser.role === "student") {
+      }
+
+      // Student login
+      if (matchedUser.role === "student") {
+        // ✅ Send notification to admin
+        const newNotification = {
+          id: Date.now(),
+          message: `Student ${email} logged in.`,
+          timestamp: new Date().toLocaleString(),
+          read: false,
+        };
+
+        // Get existing notifications from localStorage
+        const existingNotifications =
+          JSON.parse(localStorage.getItem("adminNotifications")) || [];
+
+        // Add the new notification at the top
+        localStorage.setItem(
+          "adminNotifications",
+          JSON.stringify([newNotification, ...existingNotifications])
+        );
+
+        // Redirect student to dashboard
         navigate("/dashboard");
       }
     } else {
@@ -76,12 +102,10 @@ function Login() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
-                {/* Eye icon for toggling password visibility */}
                 <button
                   type="button"
                   className="password-toggle-btn"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>

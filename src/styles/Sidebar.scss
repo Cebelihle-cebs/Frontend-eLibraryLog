@@ -1,12 +1,16 @@
 .sidebar {
   width: 240px;
-  background: #1e1e2f;
+   background: #0d2150;
   color: #fff;
- min-height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   transition: width 0.3s;
-  position: fixed;
+  position: fixed; /* 👈 Keeps it fixed */
+  top: 0;          /* 👈 Sticks to top */
+  left: 0;         /* 👈 Sticks to left */
+  z-index: 1000;   /* 👈 Ensures it stays above other elements */
+  overflow-y: auto; /* 👈 Allows sidebar to scroll if content overflows */
 
   &.closed {
     width: 70px;

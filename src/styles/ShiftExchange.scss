@@ -71,7 +71,7 @@
     }
 
     .send-request-btn {
-       background: #990986;;
+        background: #2867c5;
       color: white;
       border: none;
       border-radius: 10px;
@@ -86,7 +86,7 @@
       font-size: 16px;
 
       &:hover {
-         background: #da4bc6;;
+          background: #2867c5;
       }
 
       svg {
@@ -238,8 +238,8 @@
 
     &.success {
       background: #d1fae5;
-      color: #059669;
-      border: 1px solid #10b981;
+      color: #dad75b;
+      border: 1px solid #dad75b;
     }
 
     &.error {

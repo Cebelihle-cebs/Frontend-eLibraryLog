@@ -42,12 +42,12 @@
         font-weight: 500;
 
         &.working {
-           background: #990986;
+           background: #2867c5;
           color: white;  // ✅ updated
         }
 
         &.not-reported {
-           background: #990986;
+            background: #2867c5;
           color: white;  // ✅ updated
         }
       }
@@ -105,11 +105,11 @@
 
       .report-in-btn,
       .report-out-btn {
-         background: #eb51d6;  // ✅ button background
+        background: #3B82F6;// ✅ button background
         color: white;
 
         &:hover:not(:disabled) {
-           background: #990986; // slightly darker on hover
+           background: #2867c5; // slightly darker on hover
         }
       }
     }
@@ -173,8 +173,8 @@
 
     &.success {
       background: #d1fae5;
-      color: #059669;
-      border: 1px solid #10b981;
+      color: #d7df65;
+      border: 1px solid #d7df65;
     }
 
     &.error {

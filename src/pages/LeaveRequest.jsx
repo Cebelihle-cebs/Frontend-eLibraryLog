@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Calendar, Send, FileText } from "lucide-react";
+import { Calendar, Send, FileText, Upload } from "lucide-react";
 import "../styles/LeaveRequest.scss";
 
 function LeaveRequest() {
@@ -8,6 +8,7 @@ function LeaveRequest() {
   const [endDate, setEndDate] = useState("");
   const [reason, setReason] = useState("");
   const [status, setStatus] = useState("");
+  const [sickNote, setSickNote] = useState(null);
 
   // Get today's date in YYYY-MM-DD format
   const today = new Date().toISOString().split("T")[0];
@@ -29,12 +30,17 @@ function LeaveRequest() {
       return setStatus("Start date must be before end date.");
     }
 
+    if (leaveType === "Sick Leave" && !sickNote) {
+      return setStatus("Please upload a sick note for sick leave requests.");
+    }
+
     setTimeout(() => {
       setStatus("✅ Leave request submitted successfully!");
       setLeaveType("");
       setStartDate("");
       setEndDate("");
       setReason("");
+      setSickNote(null);
     }, 500);
   };
 
@@ -103,6 +109,22 @@ function LeaveRequest() {
                 required
               />
             </div>
+
+            {/* Upload Sick Note */}
+            {leaveType === "Sick Leave" && (
+              <div className="form-group upload-section">
+                <label>
+                  <Upload size={18} /> Upload Sick Note
+                </label>
+                <input
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  onChange={(e) => setSickNote(e.target.files[0])}
+                  required={leaveType === "Sick Leave"}
+                />
+                {sickNote && <p className="file-name">📄 {sickNote.name}</p>}
+              </div>
+            )}
 
             <button type="submit" className="submit-request-btn">
               <Send size={20} /> Submit Request

@@ -207,7 +207,7 @@
     /* Move the send button up by reducing the margin */
     .send-notification-btn {
       width: 100%;
-    background: #990986;
+  background: #3B82F6;
       color: white;
       font-weight: 600;
       padding: 14px;
@@ -223,7 +223,7 @@
       margin-top: 16px; /* Reduced from default margin to move it up */
       
       &:hover:not(:disabled) {
-         background: #c944b7;
+          background: #2867c5;
       }
       
       &:disabled {
@@ -251,8 +251,8 @@
     
     &.success {
       background: #d1fae5;
-      color: #059669;
-      border: 1px solid #10b981;
+      color: #dde478;
+      border: 1px solid #ccce49;
     }
     
     &.error {
